@@ -1,0 +1,25 @@
+import matplotlib.pyplot as plt
+
+def show_summaries():
+    df = pd.read_csv(DATA_FILE)
+    if df.empty:
+        return
+    
+    # Total by Category
+    summary = df.groupby('Category')['Amount'].sum()
+    print("\n--- Spending by Category ---")
+    print(summary)
+    
+    # Visualize
+    summary.plot(kind='bar', color='skyblue')
+    plt.title('Expenses by Category')
+    plt.ylabel('Amount Spent')
+    plt.show()
+
+def check_budget(monthly_limit):
+    df = pd.read_csv(DATA_FILE)
+    total = df['Amount'].sum()
+    if total > monthly_limit:
+        print(f"!!! WARNING: You have spent ${total}, exceeding your budget of ${monthly_limit}!")
+    else:
+        print(f"Budget Status: You have ${monthly_limit - total} remaining.")
